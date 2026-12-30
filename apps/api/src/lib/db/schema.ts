@@ -1,5 +1,6 @@
-import { sql } from "drizzle-orm";
+import { sql, defineRelations } from "drizzle-orm";
 import { text, integer, snakeCase } from "drizzle-orm/sqlite-core";
+import { createInsertSchema, createSelectSchema } from "drizzle-orm/typebox";
 
 const timestamp = {
   createAt: integer({ mode: "timestamp_ms" })
@@ -11,7 +12,7 @@ const timestamp = {
     .$onUpdateFn(() => sql`(unixepoch('subsecond') * 1000)`),
 };
 
-export const task = snakeCase.table("task", {
+const task = snakeCase.table("task", {
   id: integer().primaryKey({ autoIncrement: true }),
   title: text().notNull(),
   body: text(),
@@ -22,3 +23,18 @@ export const task = snakeCase.table("task", {
   completeAt: integer({ mode: "timestamp_ms" }),
   ...timestamp,
 });
+
+export const table = {
+  task,
+} as const;
+
+export const relations = defineRelations(table, (r) => ({}));
+
+export const omitField = ["id", "createAt", "updateAt"] as const;
+
+export const schema = {
+  task: {
+    insert: createInsertSchema(table.task),
+    select: createSelectSchema(table.task),
+  },
+} as const;

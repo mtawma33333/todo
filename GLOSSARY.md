@@ -8,8 +8,9 @@ A todos web app. Single bounded context: managing Tasks. "TODO" is the product n
 The central unit of work: something the user intends to do.
 
 Task Properties
+
 - id: PK, autoIncrement integer
-- title: Required, **Task**'s name 
+- title: Required, **Task**'s name
 - body: **Task**'s annotation
 - wait: **Task**'s hide-until date. Before this date, most **Context** queries exclude the **Task** entirely.
 - schedule: A date marking when a **Task** is planned.
