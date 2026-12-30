@@ -11,7 +11,7 @@ const timestamp = {
     .$onUpdateFn(() => sql`(unixepoch('subsecond') * 1000)`),
 };
 
-export const task = snakeCase.table('task', {
+export const task = snakeCase.table("task", {
   id: integer().primaryKey({ autoIncrement: true }),
   title: text().notNull(),
   body: text(),
@@ -19,6 +19,6 @@ export const task = snakeCase.table('task', {
   due: integer({ mode: "timestamp_ms" }),
   schedule: integer({ mode: "timestamp_ms" }),
   durationMinute: integer(),
-  completeAt: integer({ mode: "timestamp_ms"}),
-  ...timestamp
-})
+  completeAt: integer({ mode: "timestamp_ms" }),
+  ...timestamp,
+});
