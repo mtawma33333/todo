@@ -4,6 +4,8 @@ These pages describe current responsibilities, runtime paths, state, and contrac
 
 | Subsystem | Reference |
 | --------- | --------- |
+| Task API (Elysia + Drizzle + SQLite) | [api](api.md) |
+| Web client (Solid 2 + Vite) | [web](web.md) |
 
 A subsystem can span several packages. Its reference describes the behavior those parts provide together; it does not need to list every function.
 

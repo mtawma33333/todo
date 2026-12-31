@@ -2,6 +2,8 @@
 
 A todos web app. Single bounded context: managing Tasks. "TODO" is the product name; the domain term is Task.
 
+Status of this document: the **Task** model is implemented (`apps/api/src/lib/db/schema.ts`). The Preset Contexts below are **designed but not yet implemented** — the API currently serves only an unfiltered `GET /tasks`. Tracked in #2.
+
 ## Language
 
 **Task**:
@@ -24,6 +26,8 @@ _Avoid_: view, list, filter
 
 ### Preset Contexts
 
+_Designed, not yet implemented; see #2._
+
 Date comparisons use the user's timezone day, not timestamps.
 
 **Today**:
@@ -37,7 +41,7 @@ Every completed **Task**, newest completion first: `completeAt IS NOT NULL`.
 
 ## Relationships
 
-- For all **Task**, wait < schedule < due
+- For all **Task**, wait < schedule < due. _Designed and decided (ADR-0001), but not yet enforced in code; tracked in #3._
 
 ## Flagged ambiguities
 
