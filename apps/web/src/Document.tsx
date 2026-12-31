@@ -16,7 +16,7 @@ export default function Document(props: ParentProps) {
         <title>Solid App</title>
         <HydrationScript />
       </head>
-      <body>{props.children}</body>
+      <body class="text-center font-sans">{props.children}</body>
     </html>
   );
 }
