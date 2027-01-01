@@ -41,7 +41,7 @@ Every completed **Task**, newest completion first: `completeAt IS NOT NULL`.
 
 ## Relationships
 
-- For all **Task**, wait < schedule < due. _Designed and decided (ADR-0001), but not yet enforced in code; tracked in #3._
+- For all **Task**, wait < schedule < due.
 
 ## Flagged ambiguities
 

@@ -6,7 +6,7 @@ The alternative — allowing `wait` to fall after `schedule` or `due` — would 
 
 SQLite cannot express cross-column comparisons in a CHECK constraint, so this invariant is enforced in application code (and must be, for any future writer that bypasses the API).
 
-> **Implementation status:** this decision is not yet realized. The API accepts any combination of `wait`, `schedule`, `due` on create and update. Tracked in #3.
+> **Implementation status:** enforced in the application layer (`apps/api/src/todolist/date-order.ts`) on `POST /tasks` and `PATCH /tasks/:id`; the API rejects a violating request with a 422 validation problem document. Updates are validated against the Task merged from the stored row and the partial update. Tracked in #5.
 
 ## Consequences
 
