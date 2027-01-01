@@ -23,7 +23,6 @@ function expectViolation(
   messages: string[],
 ) {
   if (!error) throw new Error("expected a validation error, got a success");
-  console.log(JSON.stringify(error.value));
   expect(error.status).toBe(422);
   const value = error.value as { type: string; on: string; errors: { message: string }[] };
   expect(value.type).toBe("validation");
