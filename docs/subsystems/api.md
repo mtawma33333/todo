@@ -16,14 +16,14 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
 
 ## Source of truth
 
-| Concern | File |
-| ------- | ---- |
-| Table columns, insert/select schemas | `src/lib/db/schema.ts` |
-| Routes and request validation | `src/todolist/tasks.ts` |
-| Elysia app assembly (plugins, routes) | `src/app.ts` |
-| Process entry, port, shutdown | `src/index.ts` |
-| Environment (`DATABASE_URL`, default `local.db`) | `src/env.ts` |
-| Drizzle Kit config | `drizzle.config.ts` |
+| Concern                                          | File                    |
+| ------------------------------------------------ | ----------------------- |
+| Table columns, insert/select schemas             | `src/lib/db/schema.ts`  |
+| Routes and request validation                    | `src/todolist/tasks.ts` |
+| Elysia app assembly (plugins, routes)            | `src/app.ts`            |
+| Process entry, port, shutdown                    | `src/index.ts`          |
+| Environment (`DATABASE_URL`, default `local.db`) | `src/env.ts`            |
+| Drizzle Kit config                               | `drizzle.config.ts`     |
 
 ## Runtime paths
 
@@ -35,7 +35,7 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
   TypeBox schemas (`createInsertSchema` / `createSelectSchema` in
   `schema.ts`); invalid bodies are rejected by Elysia before the handler runs.
 - **OpenAPI type export**: `app.ts` exports `type App = typeof app`. The web
-  app imports this type and builds an Eden treaty client from it, so client 
+  app imports this type and builds an Eden treaty client from it, so client
   calls are end-to-end typed with no codegen step.
 
 ## State
@@ -67,12 +67,12 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
 
 Drizzle Kit commands run from `apps/api`:
 
-| Command | Use |
-| ------- | --- |
-| `bun run db:push` | Push schema changes straight to the SQLite file. **Current workflow for local development** — there is no `drizzle/` migrations directory yet. |
-| `bun run db:generate` | Generate a SQL migration into `drizzle/`. Not yet in use. |
-| `bun run db:migrate` | Apply generated migrations. Not yet in use. |
-| `bun run db:studio` | Open Drizzle Studio against the database. |
+| Command               | Use                                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run db:push`     | Push schema changes straight to the SQLite file. **Current workflow for local development** — there is no `drizzle/` migrations directory yet. |
+| `bun run db:generate` | Generate a SQL migration into `drizzle/`. Not yet in use.                                                                                      |
+| `bun run db:migrate`  | Apply generated migrations. Not yet in use.                                                                                                    |
+| `bun run db:studio`   | Open Drizzle Studio against the database.                                                                                                      |
 
 The schema file is the source of truth; `local.db` is disposable local state
 (it is currently committed, which is questionable — regenerate instead).

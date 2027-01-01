@@ -2,10 +2,10 @@
 
 These pages describe current responsibilities, runtime paths, state, and contracts. Start with the subsystem relevant to your task, then follow its source links to verify the implementation you change.
 
-| Subsystem | Reference |
-| --------- | --------- |
+| Subsystem                            | Reference     |
+| ------------------------------------ | ------------- |
 | Task API (Elysia + Drizzle + SQLite) | [api](api.md) |
-| Web client (Solid 2 + Vite) | [web](web.md) |
+| Web client (Solid 2 + Vite)          | [web](web.md) |
 
 A subsystem can span several packages. Its reference describes the behavior those parts provide together; it does not need to list every function.
 

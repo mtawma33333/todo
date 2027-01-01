@@ -7,13 +7,17 @@ describe and review a change to a subsystem is in the
 
 ## What a change contains
 
-| Rule | What a reviewer looks at |
-| ---- | ------------------------ |
+| Rule                                        | What a reviewer looks at                                                                                               |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| A change does only what its goal needs.     | Every change in behavior has a reason. Unrelated refactors, extra features and policy changes go in a PR of their own. |
+| A fix covers exactly the cases it means to. | Which cases change, and which neighboring ones stay the same. Different errors are not handled as one.                 |
 
 ## Tests
 
-| Rule | What a reviewer looks at |
-| ---- | ------------------------ |
+| Rule                                      | What a reviewer looks at                                                                                                                        |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tests use real inputs.                    | Fixtures look like real requests, real serialized output and real files on disk. That includes missing fields, empty values and defaults.       |
+| Tests check behavior, not implementation. | Assert what the user or caller needs. Formatting changes and internal refactors shouldn't break a test, unless exact bytes are the requirement. |
 
 ## Acceptance criteria
 

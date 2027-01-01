@@ -12,15 +12,15 @@ Still the scaffolded starter: no Task UI exists yet.
 
 ## Source of truth
 
-| Concern | File |
-| ------- | ---- |
-| Build, dev server (port 3000), test config | `vite.config.ts` |
-| Routes (file-based) | `src/routes/**` |
-| Router construction | `src/router.ts` |
-| App shell | `src/App.tsx` |
-| Document shell (replaces index.html) | `src/Document.tsx` |
-| API client | `src/lib/api.ts` |
-| Solid 2 usage rules for agents | `AGENTS.md` (generated primer) |
+| Concern                                    | File                           |
+| ------------------------------------------ | ------------------------------ |
+| Build, dev server (port 3000), test config | `vite.config.ts`               |
+| Routes (file-based)                        | `src/routes/**`                |
+| Router construction                        | `src/router.ts`                |
+| App shell                                  | `src/App.tsx`                  |
+| Document shell (replaces index.html)       | `src/Document.tsx`             |
+| API client                                 | `src/lib/api.ts`               |
+| Solid 2 usage rules for agents             | `AGENTS.md` (generated primer) |
 
 ## File-based routing
 

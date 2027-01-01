@@ -5,6 +5,7 @@ We decided to enforce the invariant `wait < schedule < due` (any subset present;
 The alternative — allowing `wait` to fall after `schedule` or `due` — would let users express "hidden but urgent" tasks, but the **Today** Context would then have to handle overdue tasks suppressed by a future wait date: either they silently vanish past their due, or the query grows a special case. By forbidding the combination, a waiting task can never have an arrived due or schedule, and the preset Context queries stay branch-free.
 
 SQLite cannot express cross-column comparisons in a CHECK constraint, so this invariant is enforced in application code (and must be, for any future writer that bypasses the API).
+
 > **Implementation status:** this decision is not yet realized. The API accepts any combination of `wait`, `schedule`, `due` on create and update. Tracked in #3.
 
 ## Consequences
