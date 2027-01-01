@@ -2,11 +2,18 @@ import { eq } from "drizzle-orm";
 import Elysia, { t } from "elysia";
 
 import { db } from "../lib/db";
-import { table, schema, omitField } from "../lib/db/schema";
-
+import { table } from "../lib/db/schema";
 const ROUTE_PREFIX = "/tasks";
 
-const createTask = t.Omit(schema.task.insert, omitField);
+const createTask = t.Object({
+  title: t.String({ minLength: 1, maxLength: 100 }),
+  body: t.Optional(t.Nullable(t.String({ maxLength: 2000 }))),
+  wait: t.Optional(t.Nullable(t.Date())),
+  due: t.Optional(t.Nullable(t.Date())),
+  schedule: t.Optional(t.Nullable(t.Date())),
+  durationMinute: t.Optional(t.Nullable(t.Integer({ minimum: 1 }))),
+  completeAt: t.Optional(t.Nullable(t.Date())),
+});
 const updateTask = t.Partial(createTask, { minProperties: 1 });
 const Id = t.Object({ id: t.Integer({ minimum: 0 }) });
 

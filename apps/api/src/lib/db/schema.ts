@@ -1,6 +1,5 @@
 import { sql, defineRelations } from "drizzle-orm";
 import { text, integer, snakeCase } from "drizzle-orm/sqlite-core";
-import { createInsertSchema, createSelectSchema } from "drizzle-orm/typebox";
 
 const timestamp = {
   createAt: integer({ mode: "timestamp_ms" })
@@ -29,12 +28,3 @@ export const table = {
 } as const;
 
 export const relations = defineRelations(table, (r) => ({}));
-
-export const omitField = ["id", "createAt", "updateAt"] as const;
-
-export const schema = {
-  task: {
-    insert: createInsertSchema(table.task),
-    select: createSelectSchema(table.task),
-  },
-} as const;
