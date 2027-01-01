@@ -12,7 +12,7 @@ const timestamp = {
     .$onUpdateFn(() => sql`(unixepoch('subsecond') * 1000)`),
 };
 
-const task = snakeCase.table("task", {
+export const task = snakeCase.table("task", {
   id: integer().primaryKey({ autoIncrement: true }),
   title: text().notNull(),
   body: text(),
