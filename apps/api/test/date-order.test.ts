@@ -184,9 +184,7 @@ describe("task date order", () => {
         due: day("2026-01-07"),
       });
       if (error) throw new Error(`expected success: ${JSON.stringify(error.value)}`);
-      expect((data as { due: Date | null }).due?.toISOString()).toBe(
-        "2026-01-07T00:00:00.000Z",
-      );
+      expect((data as { due: Date | null }).due?.toISOString()).toBe("2026-01-07T00:00:00.000Z");
     });
 
     it("accepts an update that clears a date, keeping the rest ordered", async () => {

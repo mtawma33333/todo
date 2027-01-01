@@ -29,10 +29,7 @@ export const tasksRoutes = new Elysia({ prefix: ROUTE_PREFIX, tags: ["tasks"] })
     return task;
   })
   .patch("/:id", { params: Id, body: updateTask }, async ({ params, body }) => {
-    const [existing] = await db
-      .select()
-      .from(table.task)
-      .where(eq(table.task.id, params.id));
+    const [existing] = await db.select().from(table.task).where(eq(table.task.id, params.id));
 
     if (existing) {
       const merged = { ...existing };
