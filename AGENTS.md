@@ -4,6 +4,8 @@
 
 Write and review changes against the [code standards](docs/code-standards.md).
 
+Before committing, run the repo checks: `bun run check` (lint, format, typecheck, tests). CI runs the same command on every push and PR.
+
 ## Lessons
 
 Before changing code, read [LESSONS](LESSONS.md): what recent merged work got wrong and the rule that would have caught it.
