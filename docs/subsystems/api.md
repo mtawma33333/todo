@@ -18,8 +18,8 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
 
 | Concern                                          | File                    |
 | ------------------------------------------------ | ----------------------- |
-| Table columns, insert/select schemas             | `src/lib/db/schema.ts`  |
-| Routes and request validation                    | `src/todolist/tasks.ts` |
+| Table columns                                    | `src/lib/db/schema.ts`  |
+| Routes and request schemas                       | `src/todolist/tasks.ts` |
 | Elysia app assembly (plugins, routes)            | `src/app.ts`            |
 | Process entry, port, shutdown                    | `src/index.ts`          |
 | Environment (`DATABASE_URL`, default `local.db`) | `src/env.ts`            |
@@ -31,9 +31,9 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
   port **3001**, stops on SIGTERM/SIGINT. `dev` script runs it with
   `bun run --watch`.
 - **Request**: Elysia composes `openapi()` + `cors()` + `tasksRoutes`
-  (prefix `/tasks`). Request bodies are validated against Drizzle-generated
-  TypeBox schemas (`createInsertSchema` / `createSelectSchema` in
-  `schema.ts`); invalid bodies are rejected by Elysia before the handler runs.
+  (prefix `/tasks`). Request bodies are validated against hand-written
+  Elysia TypeBox schemas in `tasks.ts`; invalid bodies are rejected by Elysia
+  before the handler runs.
 - **OpenAPI type export**: `app.ts` exports `type App = typeof app`. The web
   app imports this type and builds an Eden treaty client from it, so client
   calls are end-to-end typed with no codegen step.
@@ -49,8 +49,8 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
   `createAt` / `updateAt`, set by SQLite defaults (`unixepoch('subsecond') * 1000`),
   `updateAt` refreshed via `$onUpdateFn`.
 - Table is `snakeCase`-named in SQL; TypeScript fields stay camelCase.
-- `id`, `createAt`, `updateAt` are omitted from the insert schema
-  (`omitField` in `schema.ts`); clients cannot set them.
+- The request schemas do not include `id`, `createAt`, or `updateAt`;
+  clients cannot set them.
 - Patch semantics: `t.Partial(createTask, { minProperties: 1 })` — an update
   must carry at least one writable field.
 
