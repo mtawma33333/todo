@@ -7,6 +7,15 @@
     "serve": "vite preview",
     "test": "vitest"
   },
+  "dependencies": {
+    "@elysia/eden": "rc",
+    "@solidjs/meta": "^2.0.0",
+    "@solidjs/router": "^2.0.0",
+    "@solidjs/web": "^2.0.0",
+    "date-fns": "^4.4.0",
+    "lucide-solid": "^1.96.0",
+    "solid-js": "^2.0.0"
+  },
   "devDependencies": {
     "@solidjs/diagnostics": "^2.0.0",
     "@solidjs/start-devtools": "^1.0.0-next.4",
@@ -14,22 +23,13 @@
     "@solidjs/vite-plugin": "^3.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^7.0.0",
+    "@todo/api": "workspace:*",
     "filesystem-routing": "0.5.0",
     "jsdom": "^31.0.0",
     "oxlint": "~1.92.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
-    "vitest": "^5.1.0",
-    "@todo/api": "workspace:*"
-  },
-  "dependencies": {
-    "@solidjs/meta": "^2.0.0",
-    "@solidjs/router": "^2.0.0",
-    "@solidjs/web": "^2.0.0",
-    "solid-js": "^2.0.0",
-    "@elysia/eden": "rc",
-    "date-fns": "^4.4.0",
-    "lucide-solid": "^1.96.0"
+    "vitest": "^5.1.0"
   }
 }
