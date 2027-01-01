@@ -10,9 +10,6 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
 - Does **not** implement the preset Context queries from `GLOSSARY.md`
   (`GET /tasks` returns every row unfiltered; Contexts are designed only,
   tracked in [#2](https://github.com/mtawma33333/todo/issues/2)).
-- Does **not** enforce the `wait < schedule < due` invariant from
-  [ADR-0001](../adr/0001-wait-precedes-schedule-and-due.md) (tracked in
-  [#3](https://github.com/mtawma33333/todo/issues/3)).
 
 ## Source of truth
 
@@ -56,9 +53,7 @@ HTTP API for the Task bounded context. Elysia web framework, Drizzle ORM over `b
 
 ## Constraints and known gaps
 
-- `wait < schedule < due` (present fields strictly ordered) is decided but
-  **not enforced**; validation belongs in the application layer because
-  SQLite CHECK constraints cannot compare columns across rows. See ADR-0001, #3.
+- `wait < schedule < due` (present fields strictly ordered); validation belongs in the application layer because SQLite CHECK constraints cannot compare columns across rows. See ADR-0001, #3.
 - Preset Contexts (Today / All / Completed) are defined in `GLOSSARY.md` but
   not queried anywhere yet. See #2.
 - No authentication, no pagination, no error envelope beyond Elysia defaults.
