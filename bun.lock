@@ -33,6 +33,8 @@
         "@solidjs/meta": "^2.0.0",
         "@solidjs/router": "^2.0.0",
         "@solidjs/web": "^2.0.0",
+        "@ui-sdk/core": "^0.1.0-beta.26",
+        "@ui-sdk/solid": "^0.1.0-beta.26",
         "date-fns": "^4.4.0",
         "lucide-solid": "^1.96.0",
         "solid-js": "^2.0.0",
@@ -377,6 +379,10 @@
     "@typescript/typescript-win32-arm64": ["@typescript/typescript-win32-arm64@7.1.2", "", { "os": "win32", "cpu": "arm64" }, "sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA=="],
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.1.2", "", { "os": "win32", "cpu": "x64" }, "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ=="],
+
+    "@ui-sdk/core": ["@ui-sdk/core@0.1.0-beta.26", "", {}, "sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw=="],
+
+    "@ui-sdk/solid": ["@ui-sdk/solid@0.1.0-beta.26", "", { "peerDependencies": { "@solidjs/web": "^2.0.0", "@ui-sdk/core": "^0.1.0-beta.26", "solid-js": "^2.0.0" } }, "sha512-fsp8TVdKVJdEqWr9xazbRZGHhr4eoNHI80qEvjaDYl/nyVNS5HaPNeWbqbNPTj+LectZ6IlVQQLX1Mmi8uCjBg=="],
 
     "@vitest/mocker": ["@vitest/mocker@5.1.2", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.31", "@vitest/spy": "5.1.2", "estree-walker": "^3.0.3", "magic-string": "^1.4.5" }, "peerDependencies": { "msw": "^2.4.9 || ^3.0.0", "vite": "^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["msw", "vite"] }, "sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ=="],
 
