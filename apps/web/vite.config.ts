@@ -29,4 +29,5 @@ export default defineConfig({
     target: "esnext",
     assetsInlineLimit: 0,
   },
+  optimizeDeps: { exclude: ["@ui-sdk/core"] },
 });

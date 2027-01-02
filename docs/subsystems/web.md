@@ -1,6 +1,6 @@
 # Web subsystem (`apps/web`)
 
-Browser client. Solid 2.0, Vite 8, Tailwind 4, Vitest.
+Browser client. Solid 2.0, Vite 8, Tailwind 4, ui-sdk/solid, Vitest.
 Still the scaffolded starter: no Task UI exists yet.
 
 ## Responsibilities and boundaries

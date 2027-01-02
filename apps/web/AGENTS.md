@@ -105,3 +105,7 @@ Also:
   in the repository.
 
 <!-- END solid-2.0-primer -->
+
+before using ui-sdk, follow the ui-sdk skill and read [ui-sdk/llms.txt](node_modules/@ui-sdk/solid/docs/llms.txt)
+To build a new component, also read [core.md](node_modules/@ui-sdk/solid/docs/core.md) by heading, and read [rendering.md](node_modules/@ui-sdk/solid/docs/rendering.md).
+To explore component, read docs inside `node_modules/@ui-sdk/solid/docs/components/`.
