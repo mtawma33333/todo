@@ -1,27 +1,19 @@
 import { Title } from "@solidjs/meta";
-import logo from "../logo.svg";
+
+import { CommandPalette } from "../components/CommandPalette";
+import { TodoList } from "../components/TodoList";
 
 export default function Home() {
   return (
-    <main class="px-4 py-12">
-      <Title>Home - Solid App</Title>
-      <img
-        src={logo}
-        class="pointer-events-none mx-auto h-[24vmin] animate-[spin_20s_linear_infinite]"
-        alt="Solid logo"
-      />
-      <h1 class="my-4 text-4xl font-bold">Hello Solid!</h1>
-      <p class="my-4">
-        Edit <code>src/routes/index.tsx</code> and save to reload.
-      </p>
-      <a
-        class="font-semibold text-sky-700 underline decoration-sky-400 decoration-2 underline-offset-4 transition-colors hover:text-sky-900 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
-        href="https://v2.solidjs.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Learn Solid
-      </a>
-    </main>
+    <div class="mx-auto max-w-3xl">
+      <Title>Todo</Title>
+      <header class="flex items-center justify-between gap-4 border-b border-gray-200 p-4">
+        <h1 class="text-xl font-bold">Todo</h1>
+        <CommandPalette />
+      </header>
+      <main>
+        <TodoList />
+      </main>
+    </div>
   );
 }
